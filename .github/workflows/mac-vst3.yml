@@ -4,6 +4,12 @@ name: Mac VST3
 # Se lanza a mano (pestana Actions -> Mac VST3 -> Run workflow) o al subir un tag que empiece con "v".
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Tipo de Mac (si uno esta saturado, probar otro)"
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-26, macos-15-intel]
   push:
     tags: ['v*']
 
@@ -14,7 +20,7 @@ env:
 jobs:
   # 1) Compila el Projucer una sola vez; los 5 plugins lo reutilizan.
   projucer:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     steps:
       - name: JUCE
         uses: actions/checkout@v4
@@ -43,7 +49,7 @@ jobs:
   # 2) Un job por plugin.
   build:
     needs: projucer
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     strategy:
       fail-fast: false
       matrix:
