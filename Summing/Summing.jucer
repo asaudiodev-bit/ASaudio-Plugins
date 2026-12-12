@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="SmPl01" name="Summing" projectType="audioplug" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" companyName="ASaudio"
+              pluginName="Summing" pluginCode="SmPl" pluginManufacturerCode="ASau"
+              pluginVST3Category="Fx" version="1.0.0" pluginFormats="buildVST3"
+              cppLanguageStandard="20" headerPath="../../Source;../../Source/DSP;../../Source/Communication;../../Source/GUI;../../Source/Utils"
+              defines="JUCE_VST3=1">
+  <MAINGROUP id="MG0001" name="Summing">
+    <GROUP id="{07327A20-F230-468B-BD22-CA70897ADAED}" name="Source">
+      <FILE id="f00001" name="PluginProcessor.h" compile="0" resource="0"
+            file="Source/PluginProcessor.h"/>
+      <FILE id="f00002" name="PluginProcessor.cpp" compile="1" resource="0"
+            file="Source/PluginProcessor.cpp"/>
+      <FILE id="f00003" name="PluginEditor.h" compile="0" resource="0" file="Source/PluginEditor.h"/>
+      <FILE id="f00004" name="PluginEditor.cpp" compile="1" resource="0"
+            file="Source/PluginEditor.cpp"/>
+      <GROUP id="{7B8A9ABE-960C-434D-95C7-55E12530B663}" name="DSP">
+        <FILE id="f00005" name="SummingDSP.h" compile="0" resource="0" file="Source/DSP/SummingDSP.h"/>
+        <FILE id="f00006" name="SummingDSP.cpp" compile="1" resource="0" file="Source/DSP/SummingDSP.cpp"/>
+        <FILE id="f00007" name="BiquadFilter.h" compile="0" resource="0" file="Source/DSP/BiquadFilter.h"/>
+        <FILE id="f00008" name="Waveshaper.h" compile="0" resource="0" file="Source/DSP/Waveshaper.h"/>
+        <FILE id="f00009" name="CrosstalkFilter.h" compile="0" resource="0"
+              file="Source/DSP/CrosstalkFilter.h"/>
+        <FILE id="f00010" name="ChannelMatch.h" compile="0" resource="0" file="Source/DSP/ChannelMatch.h"/>
+        <FILE id="f0000a" name="StereoProcessor.h" compile="0" resource="0"
+              file="Source/DSP/StereoProcessor.h"/>
+        <FILE id="f0000b" name="ParameterSmoothing.h" compile="0" resource="0"
+              file="Source/DSP/ParameterSmoothing.h"/>
+      </GROUP>
+      <GROUP id="{03406ABC-4445-4025-B6EE-1B4E919A1B47}" name="Communication">
+        <FILE id="f0000c" name="GlobalParameterManager.h" compile="0" resource="0"
+              file="Source/Communication/GlobalParameterManager.h"/>
+        <FILE id="f0000d" name="GlobalParameterManager.cpp" compile="1" resource="0"
+              file="Source/Communication/GlobalParameterManager.cpp"/>
+        <FILE id="f0000e" name="ParameterLink.h" compile="0" resource="0" file="Source/Communication/ParameterLink.h"/>
+        <FILE id="f0000f" name="BusRegistry.h" compile="0" resource="0" file="Source/Communication/BusRegistry.h"/>
+      </GROUP>
+      <GROUP id="{4EF30AF7-B590-450B-B3F3-E408D3C4B209}" name="GUI">
+        <FILE id="f0003c" name="BusLinkIndicator.h" compile="0" resource="0"
+              file="Source/GUI/BusLinkIndicator.h"/>
+      </GROUP>
+      <GROUP id="{5933FE4F-19F1-4937-BC2B-762288E06B1F}" name="Utils">
+        <FILE id="f00019" name="JSONLoader.h" compile="0" resource="0" file="Source/Utils/JSONLoader.h"/>
+        <FILE id="f0001a" name="JSONLoader.cpp" compile="1" resource="0" file="Source/Utils/JSONLoader.cpp"/>
+        <FILE id="f0001b" name="Hash.h" compile="0" resource="0" file="Source/Utils/Hash.h"/>
+      </GROUP>
+    </GROUP>
+    <GROUP id="{BA3E2D00-10F4-477C-B76B-50C23AD7C8AA}" name="Resources">
+      <GROUP id="{B04E12E5-089F-4590-B769-7790D0BA7AA4}" name="fonts">
+        <FILE id="f0001c" name="BarlowCondensedMedium.ttf" compile="0" resource="1"
+              file="Resources/fonts/BarlowCondensedMedium.ttf"/>
+        <FILE id="f0001d" name="BarlowCondensedSemiBold.ttf" compile="0" resource="1"
+              file="Resources/fonts/BarlowCondensedSemiBold.ttf"/>
+        <FILE id="f0001e" name="BodoniModaItalicSemiBold.ttf" compile="0" resource="1"
+              file="Resources/fonts/BodoniModaItalicSemiBold.ttf"/>
+      </GROUP>
+      <GROUP id="{9397966D-532E-4005-A816-6726D2DCA449}" name="analysis_data">
+        <FILE id="f0001f" name="analysis_summary.json" compile="0" resource="1"
+              file="Resources/analysis_data/analysis_summary.json"/>
+        <FILE id="f00020" name="crosstalk_BusA.json" compile="0" resource="1"
+              file="Resources/analysis_data/crosstalk_BusA.json"/>
+        <FILE id="f00021" name="crosstalk_BusB.json" compile="0" resource="1"
+              file="Resources/analysis_data/crosstalk_BusB.json"/>
+        <FILE id="f00022" name="crosstalk_BusC.json" compile="0" resource="1"
+              file="Resources/analysis_data/crosstalk_BusC.json"/>
+        <FILE id="f00023" name="crosstalk_BusD.json" compile="0" resource="1"
+              file="Resources/analysis_data/crosstalk_BusD.json"/>
+        <FILE id="f00024" name="crosstalk_MixBus.json" compile="0" resource="1"
+              file="Resources/analysis_data/crosstalk_MixBus.json"/>
+        <FILE id="f00025" name="freq_response_BusA.json" compile="0" resource="1"
+              file="Resources/analysis_data/freq_response_BusA.json"/>
+        <FILE id="f00026" name="freq_response_BusB.json" compile="0" resource="1"
+              file="Resources/analysis_data/freq_response_BusB.json"/>
+        <FILE id="f00027" name="freq_response_BusC.json" compile="0" resource="1"
+              file="Resources/analysis_data/freq_response_BusC.json"/>
+        <FILE id="f00028" name="freq_response_BusD.json" compile="0" resource="1"
+              file="Resources/analysis_data/freq_response_BusD.json"/>
+        <FILE id="f00029" name="freq_response_MixBus.json" compile="0" resource="1"
+              file="Resources/analysis_data/freq_response_MixBus.json"/>
+        <FILE id="f0002a" name="harmonics_BusA.json" compile="0" resource="1"
+              file="Resources/analysis_data/harmonics_BusA.json"/>
+        <FILE id="f0002b" name="harmonics_BusB.json" compile="0" resource="1"
+              file="Resources/analysis_data/harmonics_BusB.json"/>
+        <FILE id="f0002c" name="harmonics_BusC.json" compile="0" resource="1"
+              file="Resources/analysis_data/harmonics_BusC.json"/>
+        <FILE id="f0002d" name="harmonics_BusD.json" compile="0" resource="1"
+              file="Resources/analysis_data/harmonics_BusD.json"/>
+        <FILE id="f0002e" name="harmonics_MixBus.json" compile="0" resource="1"
+              file="Resources/analysis_data/harmonics_MixBus.json"/>
+        <FILE id="f0002f" name="null_tests.json" compile="0" resource="1" file="Resources/analysis_data/null_tests.json"/>
+        <FILE id="f00030" name="stereo_BusA.json" compile="0" resource="1"
+              file="Resources/analysis_data/stereo_BusA.json"/>
+        <FILE id="f00031" name="stereo_BusB.json" compile="0" resource="1"
+              file="Resources/analysis_data/stereo_BusB.json"/>
+        <FILE id="f00032" name="stereo_BusC.json" compile="0" resource="1"
+              file="Resources/analysis_data/stereo_BusC.json"/>
+        <FILE id="f00033" name="stereo_BusD.json" compile="0" resource="1"
+              file="Resources/analysis_data/stereo_BusD.json"/>
+        <FILE id="f00034" name="stereo_MixBus.json" compile="0" resource="1"
+              file="Resources/analysis_data/stereo_MixBus.json"/>
+        <FILE id="f00035" name="summing_behavior.json" compile="0" resource="1"
+              file="Resources/analysis_data/summing_behavior.json"/>
+        <FILE id="f00036" name="waveshaper_BusA.json" compile="0" resource="1"
+              file="Resources/analysis_data/waveshaper_BusA.json"/>
+        <FILE id="f00037" name="waveshaper_BusB.json" compile="0" resource="1"
+              file="Resources/analysis_data/waveshaper_BusB.json"/>
+        <FILE id="f00038" name="waveshaper_BusC.json" compile="0" resource="1"
+              file="Resources/analysis_data/waveshaper_BusC.json"/>
+        <FILE id="f00039" name="waveshaper_BusD.json" compile="0" resource="1"
+              file="Resources/analysis_data/waveshaper_BusD.json"/>
+        <FILE id="f0003a" name="waveshaper_MixBus.json" compile="0" resource="1"
+              file="Resources/analysis_data/waveshaper_MixBus.json"/>
+      </GROUP>
+    </GROUP>
+  </MAINGROUP>
+  <MODULES>
+    <MODULE id="ASaudioUI" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_plugin_client" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="0"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_dsp" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_VST3_CAN_REPLACE_VST2="0"/>
+  <EXPORTFORMATS>
+    <VS2026 targetFolder="Builds/VisualStudio2026">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="Summing" headerPath="../../Source;../../Source/DSP;../../Source/Communication;../../Source/GUI;../../Source/Utils"
+                       defines="JUCE_VST3=1" enablePluginBinaryCopyStep="1"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="Summing" headerPath="../../Source;../../Source/DSP;../../Source/Communication;../../Source/GUI;../../Source/Utils"
+                       defines="JUCE_VST3=1" enablePluginBinaryCopyStep="1"
+                       useRuntimeLibDLL="0"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="ASaudioUI" path="../../Libraries/ASaudioUI/modules"/>
+        <MODULEPATH id="juce_audio_basics" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_plugin_client" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_dsp" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../Juce/JUCE/modules"/>
+      </MODULEPATHS>
+    </VS2026>
+    <XCODE_MAC targetFolder="Builds/MacOSX">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="Summing" headerPath="../../Source;../../Source/DSP;../../Source/Communication;../../Source/GUI;../../Source/Utils"
+                       defines="JUCE_VST3=1"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="Summing" headerPath="../../Source;../../Source/DSP;../../Source/Communication;../../Source/GUI;../../Source/Utils"
+                       defines="JUCE_VST3=1"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="ASaudioUI" path="../../Libraries/ASaudioUI/modules"/>
+        <MODULEPATH id="juce_audio_basics" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_plugin_client" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_dsp" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../Juce/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../Juce/JUCE/modules"/>
+      </MODULEPATHS>
+    </XCODE_MAC>
+  </EXPORTFORMATS>
+</JUCERPROJECT>

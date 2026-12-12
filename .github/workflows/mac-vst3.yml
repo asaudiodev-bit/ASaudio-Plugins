@@ -1,0 +1,125 @@
+name: Mac VST3
+
+# Compila los plugins como VST3 universal (Apple Silicon + Intel) en macOS.
+# Se lanza a mano (pestana Actions -> Mac VST3 -> Run workflow) o al subir un tag que empiece con "v".
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+env:
+  # Misma version de JUCE que se usa en Windows (modules/juce_core/juce_core.h -> version).
+  JUCE_REF: "9.0.4"
+
+jobs:
+  # 1) Compila el Projucer una sola vez; los 5 plugins lo reutilizan.
+  projucer:
+    runs-on: macos-14
+    steps:
+      - name: JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: ${{ env.JUCE_REF }}
+          path: Juce/JUCE
+
+      - name: Compilar Projucer
+        run: |
+          xcodebuild -quiet \
+            -project Juce/JUCE/extras/Projucer/Builds/MacOSX/Projucer.xcodeproj \
+            -configuration Release -jobs 4 \
+            ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY="-"
+          mkdir -p out
+          ditto -c -k --keepParent \
+            Juce/JUCE/extras/Projucer/Builds/MacOSX/build/Release/Projucer.app out/Projucer.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: projucer
+          path: out/Projucer.zip
+          retention-days: 1
+          if-no-files-found: error
+
+  # 2) Un job por plugin.
+  build:
+    needs: projucer
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [Pegote, MidSideControl, Chimichurri, Summing, HeatStage]
+
+    steps:
+      # Estructura que esperan los .jucer (rutas relativas ../../Libraries y ../../Juce/JUCE):
+      #   <workspace>/repo/<Plugin>/<Plugin>.jucer
+      #   <workspace>/Libraries/...   (repo privado ASaudio-UI)
+      #   <workspace>/Juce/JUCE/...
+      - name: Plugins (este repo)
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Libreria ASaudio-UI (repo privado)
+        uses: actions/checkout@v4
+        with:
+          repository: asaudiodev-bit/ASaudio-UI
+          token: ${{ secrets.ASAUDIO_UI_TOKEN }}
+          path: Libraries
+
+      - name: JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: ${{ env.JUCE_REF }}
+          path: Juce/JUCE
+
+      - name: Bajar Projucer
+        uses: actions/download-artifact@v4
+        with:
+          name: projucer
+          path: tools
+
+      - name: Preparar Projucer
+        run: |
+          ditto -x -k tools/Projucer.zip tools
+          chmod +x tools/Projucer.app/Contents/MacOS/Projucer
+
+      - name: Generar proyecto de Xcode desde el .jucer
+        run: |
+          tools/Projucer.app/Contents/MacOS/Projucer --resave "repo/${{ matrix.plugin }}/${{ matrix.plugin }}.jucer"
+          ls "repo/${{ matrix.plugin }}/Builds/MacOSX"
+
+      - name: Compilar VST3 (Release, universal)
+        working-directory: repo/${{ matrix.plugin }}/Builds/MacOSX
+        run: |
+          PROJ=$(ls -d *.xcodeproj | head -n 1)
+          NAME="${PROJ%.xcodeproj}"
+          xcodebuild -quiet -project "$PROJ" -scheme "$NAME - VST3" -configuration Release \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY="-"
+
+      - name: Empaquetar
+        run: |
+          BUNDLE=$(find "repo/${{ matrix.plugin }}/Builds/MacOSX/build" -maxdepth 3 -name "*.vst3" -type d | head -n 1)
+          test -n "$BUNDLE" || { echo "No se encontro el .vst3 compilado"; exit 1; }
+          echo "Bundle: $BUNDLE"
+          echo "Arquitecturas:"; lipo -archs "$BUNDLE/Contents/MacOS/"*
+          codesign -dv "$BUNDLE" 2>&1 | head -n 6 || true
+          echo "BUNDLE=$BUNDLE" >> "$GITHUB_ENV"
+          mkdir -p out
+          ditto -c -k --sequesterRsrc --keepParent "$BUNDLE" "out/${{ matrix.plugin }}-mac-vst3.zip"
+
+      # Validacion con pluginval. Por ahora no bloquea el build: si falla, se ve en el log.
+      - name: Validar con pluginval
+        continue-on-error: true
+        run: |
+          curl -L -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          ditto -x -k pluginval.zip pluginval_bin
+          pluginval_bin/pluginval.app/Contents/MacOS/pluginval \
+            --strictness-level 10 --skip-gui-tests --validate-in-process "$BUNDLE"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.plugin }}-mac-vst3
+          path: out/${{ matrix.plugin }}-mac-vst3.zip
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,264 @@
+{
+  "mode": "BusD",
+  "label": "FX Globales",
+  "method": "measured_tone_fft",
+  "measured_any": true,
+  "tone_level_dbfs": -18.0,
+  "harmonics_orders": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "measurements": {
+    "100": {
+      "method": "measured_tone_fft",
+      "measured": true,
+      "source": "C:\\Users\\Soto\\Documents\\Programacion\\Proyecto - Summing - gemini\\test_signals\\renders_extra\\extra_tone100_BusD.wav",
+      "sample_rate": 48000,
+      "segment_seconds": 3.57,
+      "window": "blackmanharris",
+      "fundamental_hz_requested": 100.0,
+      "fundamental_hz_measured": 100.00000009144313,
+      "fundamental_dbfs_peak": -13.93667163946931,
+      "fundamental_dbfs_rms": -16.946971596109123,
+      "harmonics": {
+        "2": {
+          "frequency_hz": 199.9979891382374,
+          "amplitude_dbfs_peak": -98.17366825132227,
+          "relative_db": -84.23699661185296,
+          "above_nyquist": false
+        },
+        "3": {
+          "frequency_hz": 299.99606013524823,
+          "amplitude_dbfs_peak": -95.22948087575807,
+          "relative_db": -81.29280923628876,
+          "above_nyquist": false
+        },
+        "4": {
+          "frequency_hz": 399.71150172340623,
+          "amplitude_dbfs_peak": -124.19580641317033,
+          "relative_db": -110.25913477370116,
+          "above_nyquist": false
+        },
+        "5": {
+          "frequency_hz": 500.28720169317955,
+          "amplitude_dbfs_peak": -120.91802876620085,
+          "relative_db": -106.98135712673164,
+          "above_nyquist": false
+        },
+        "6": {
+          "frequency_hz": 600.0955643378024,
+          "amplitude_dbfs_peak": -134.7578080319173,
+          "relative_db": -120.82113639244847,
+          "above_nyquist": false
+        },
+        "7": {
+          "frequency_hz": 700.1268126826873,
+          "amplitude_dbfs_peak": -120.950224215484,
+          "relative_db": -107.01355257601477,
+          "above_nyquist": false
+        }
+      },
+      "harmonics_above_nyquist": [],
+      "thd": 0.00010604342567443182,
+      "thd_percent": 0.010604342567443182,
+      "thd_db": -79.49032502136814,
+      "noise_floor_relative_db": -148.34740702771848,
+      "snr_estimate_db": 134.41073538825145
+    },
+    "1000": {
+      "method": "measured_tone_fft",
+      "measured": true,
+      "source": "C:\\Users\\Soto\\Documents\\Programacion\\Proyecto - Summing - gemini\\test_signals\\renders_extra\\extra_tone1k_BusD.wav",
+      "sample_rate": 48000,
+      "segment_seconds": 7.07,
+      "window": "blackmanharris",
+      "fundamental_hz_requested": 1000.0,
+      "fundamental_hz_measured": 999.9999993267089,
+      "fundamental_dbfs_peak": -15.198081978422112,
+      "fundamental_dbfs_rms": -18.208381935061922,
+      "harmonics": {
+        "2": {
+          "frequency_hz": 2000.0057096189503,
+          "amplitude_dbfs_peak": -105.00284383574626,
+          "relative_db": -89.80476185732417,
+          "above_nyquist": false
+        },
+        "3": {
+          "frequency_hz": 2999.9760289454975,
+          "amplitude_dbfs_peak": -96.55142757003028,
+          "relative_db": -81.35334559160819,
+          "above_nyquist": false
+        },
+        "4": {
+          "frequency_hz": 4004.2151837860124,
+          "amplitude_dbfs_peak": -130.2463785457729,
+          "relative_db": -115.04829656735106,
+          "above_nyquist": false
+        },
+        "5": {
+          "frequency_hz": 4994.432290117192,
+          "amplitude_dbfs_peak": -131.7642585672247,
+          "relative_db": -116.56617658880292,
+          "above_nyquist": false
+        },
+        "6": {
+          "frequency_hz": 5998.006441540307,
+          "amplitude_dbfs_peak": -137.23550091560628,
+          "relative_db": -122.0374189371848,
+          "above_nyquist": false
+        },
+        "7": {
+          "frequency_hz": 7003.596317383377,
+          "amplitude_dbfs_peak": -137.19022839651797,
+          "relative_db": -121.99214641809648,
+          "above_nyquist": false
+        }
+      },
+      "harmonics_above_nyquist": [],
+      "thd": 9.151597153181219e-05,
+      "thd_percent": 0.009151597153181219,
+      "thd_db": -80.77006210931006,
+      "noise_floor_relative_db": -153.0927436728435,
+      "snr_estimate_db": 137.8946616944253
+    },
+    "5000": {
+      "method": "measured_tone_fft",
+      "measured": true,
+      "source": "C:\\Users\\Soto\\Documents\\Programacion\\Proyecto - Summing - gemini\\test_signals\\renders_extra\\extra_tone5k_BusD.wav",
+      "sample_rate": 48000,
+      "segment_seconds": 3.57,
+      "window": "blackmanharris",
+      "fundamental_hz_requested": 5000.0,
+      "fundamental_hz_measured": 5000.0000000364535,
+      "fundamental_dbfs_peak": -14.497266217922778,
+      "fundamental_dbfs_rms": -17.50756617456259,
+      "harmonics": {
+        "2": {
+          "frequency_hz": 10000.347838335527,
+          "amplitude_dbfs_peak": -98.41934236240698,
+          "relative_db": -83.92207614448421,
+          "above_nyquist": false
+        },
+        "3": {
+          "frequency_hz": 14999.986518006348,
+          "amplitude_dbfs_peak": -89.56848004212107,
+          "relative_db": -75.0712138241983,
+          "above_nyquist": false
+        },
+        "4": {
+          "frequency_hz": 19999.87043116308,
+          "amplitude_dbfs_peak": -122.82271770538743,
+          "relative_db": -108.32545148746478,
+          "above_nyquist": false
+        },
+        "5": {
+          "frequency_hz": 25000.0,
+          "amplitude_dbfs_peak": null,
+          "relative_db": null,
+          "above_nyquist": true
+        },
+        "6": {
+          "frequency_hz": 30000.0,
+          "amplitude_dbfs_peak": null,
+          "relative_db": null,
+          "above_nyquist": true
+        },
+        "7": {
+          "frequency_hz": 35000.0,
+          "amplitude_dbfs_peak": null,
+          "relative_db": null,
+          "above_nyquist": true
+        }
+      },
+      "harmonics_above_nyquist": [
+        5,
+        6,
+        7
+      ],
+      "thd": 0.0001875535109934223,
+      "thd_percent": 0.01875535109934223,
+      "thd_db": -74.53749602927375,
+      "noise_floor_relative_db": -148.40733561426362,
+      "snr_estimate_db": 133.91006939634312
+    }
+  },
+  "asymmetry": {
+    "measured_frequencies_hz": [
+      100.0,
+      1000.0,
+      5000.0
+    ],
+    "profiles": {
+      "100": {
+        "frequency_hz": 100.0,
+        "thd_percent": 0.010604342567443182,
+        "even_thd_percent": 0.006148083039074639,
+        "odd_thd_percent": 0.00864020579803111,
+        "even_to_odd_db": -2.955687244898046,
+        "dominant_harmonic": 3,
+        "dominant_relative_db": -81.29280923628876,
+        "classification": "pares e impares comparables"
+      },
+      "1000": {
+        "frequency_hz": 1000.0,
+        "thd_percent": 0.009151597153181219,
+        "even_thd_percent": 0.0032399597138083325,
+        "odd_thd_percent": 0.008558877935045778,
+        "even_to_odd_db": -8.437544449025005,
+        "dominant_harmonic": 3,
+        "dominant_relative_db": -81.35334559160819,
+        "classification": "predominio impar (curva simétrica)"
+      },
+      "5000": {
+        "frequency_hz": 5000.0,
+        "thd_percent": 0.01875535109934223,
+        "even_thd_percent": 0.0063779714172121395,
+        "odd_thd_percent": 0.017637592677596986,
+        "even_to_odd_db": -8.835134803266094,
+        "dominant_harmonic": 3,
+        "dominant_relative_db": -75.0712138241983,
+        "classification": "predominio impar (curva simétrica)"
+      }
+    },
+    "available": true,
+    "low_reference": {
+      "key": "100",
+      "frequency_hz": 100.0,
+      "thd_percent": 0.010604342567443182,
+      "even_thd_percent": 0.006148083039074639,
+      "odd_thd_percent": 0.00864020579803111,
+      "even_to_odd_db": -2.955687244898046,
+      "dominant_harmonic": 3,
+      "dominant_relative_db": -81.29280923628876,
+      "classification": "pares e impares comparables"
+    },
+    "high_reference": {
+      "key": "5000",
+      "frequency_hz": 5000.0,
+      "thd_percent": 0.01875535109934223,
+      "even_thd_percent": 0.0063779714172121395,
+      "odd_thd_percent": 0.017637592677596986,
+      "even_to_odd_db": -8.835134803266094,
+      "dominant_harmonic": 3,
+      "dominant_relative_db": -75.0712138241983,
+      "classification": "predominio impar (curva simétrica)"
+    },
+    "low_vs_high": {
+      "thd_change_db": 4.952828992094391,
+      "even_change_db": 0.31885687923340467,
+      "odd_change_db": 6.198304437601452,
+      "even_to_odd_shift_db": -5.879447558368048,
+      "interpretation": "THD 5000 Hz vs 100 Hz: +4.95 dB; balance par/impar -5.88 dB (pares e impares comparables → predominio impar (curva simétrica))"
+    },
+    "note": "El balance par/impar es la energía H2+H4+H6 frente a H3+H5+H7 relativa a H1. Una curva estática simétrica sólo genera armónicos impares; los pares indican asimetría de la curva."
+  },
+  "notes": [
+    "100 Hz: medición directa con extra_tone100_BusD.wav.",
+    "1000 Hz: medición directa con extra_tone1k_BusD.wav.",
+    "5000 Hz: medición directa con extra_tone5k_BusD.wav."
+  ]
+}

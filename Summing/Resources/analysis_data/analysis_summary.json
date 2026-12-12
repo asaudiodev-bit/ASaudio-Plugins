@@ -1,0 +1,165 @@
+{
+  "project": "Summing - análisis de caja negra",
+  "sample_rate": 48000,
+  "elapsed_seconds": 38.33903899998404,
+  "data_status": {
+    "missing": [],
+    "optional": {
+      "sweep_renders": [],
+      "impulse_renders": [],
+      "tone_renders": [],
+      "crosstalk_renders": [],
+      "stereo_renders": [],
+      "extra_renders": [
+        "extra_impulse_BusA.wav",
+        "extra_impulse_BusB.wav",
+        "extra_impulse_BusC.wav",
+        "extra_impulse_BusD.wav",
+        "extra_impulse_MixBus.wav",
+        "extra_ms_BusA.wav",
+        "extra_ms_BusB.wav",
+        "extra_ms_BusC.wav",
+        "extra_ms_BusD.wav",
+        "extra_ms_MixBus.wav",
+        "extra_sweep-18_BusA.wav",
+        "extra_sweep-18_BusB.wav",
+        "extra_sweep-18_BusC.wav",
+        "extra_sweep-18_BusD.wav",
+        "extra_sweep-18_MixBus.wav",
+        "extra_sweep-6_BusA.wav",
+        "extra_sweep-6_BusB.wav",
+        "extra_sweep-6_BusC.wav",
+        "extra_sweep-6_BusD.wav",
+        "extra_sweep-6_MixBus.wav",
+        "extra_tone100_BusA.wav",
+        "extra_tone100_BusB.wav",
+        "extra_tone100_BusC.wav",
+        "extra_tone100_BusD.wav",
+        "extra_tone100_MixBus.wav",
+        "extra_tone1k_BusA.wav",
+        "extra_tone1k_BusB.wav",
+        "extra_tone1k_BusC.wav",
+        "extra_tone1k_BusD.wav",
+        "extra_tone1k_MixBus.wav",
+        "extra_tone5k_BusA.wav",
+        "extra_tone5k_BusB.wav",
+        "extra_tone5k_BusC.wav",
+        "extra_tone5k_BusD.wav",
+        "extra_tone5k_MixBus.wav",
+        "extra_xtalkL_BusA.wav",
+        "extra_xtalkL_BusB.wav",
+        "extra_xtalkL_BusC.wav",
+        "extra_xtalkL_BusD.wav",
+        "extra_xtalkL_MixBus.wav",
+        "extra_xtalkR_BusA.wav",
+        "extra_xtalkR_BusB.wav",
+        "extra_xtalkR_BusC.wav",
+        "extra_xtalkR_BusD.wav",
+        "extra_xtalkR_MixBus.wav"
+      ]
+    }
+  },
+  "module_status": {
+    "BusA": {
+      "freq_response": true,
+      "waveshaper": true,
+      "harmonics": true,
+      "crosstalk": true,
+      "stereo": true
+    },
+    "BusB": {
+      "freq_response": true,
+      "waveshaper": true,
+      "harmonics": true,
+      "crosstalk": true,
+      "stereo": true
+    },
+    "BusC": {
+      "freq_response": true,
+      "waveshaper": true,
+      "harmonics": true,
+      "crosstalk": true,
+      "stereo": true
+    },
+    "BusD": {
+      "freq_response": true,
+      "waveshaper": true,
+      "harmonics": true,
+      "crosstalk": true,
+      "stereo": true
+    },
+    "MixBus": {
+      "freq_response": true,
+      "waveshaper": true,
+      "harmonics": true,
+      "crosstalk": true,
+      "stereo": true,
+      "summing": true
+    }
+  },
+  "errors": {},
+  "warnings": [],
+  "artifacts": [
+    "freq_response_BusA.json",
+    "waveshaper_BusA.json",
+    "harmonics_BusA.json",
+    "crosstalk_BusA.json",
+    "stereo_BusA.json",
+    "freq_response_BusB.json",
+    "waveshaper_BusB.json",
+    "harmonics_BusB.json",
+    "crosstalk_BusB.json",
+    "stereo_BusB.json",
+    "freq_response_BusC.json",
+    "waveshaper_BusC.json",
+    "harmonics_BusC.json",
+    "crosstalk_BusC.json",
+    "stereo_BusC.json",
+    "freq_response_BusD.json",
+    "waveshaper_BusD.json",
+    "harmonics_BusD.json",
+    "crosstalk_BusD.json",
+    "stereo_BusD.json",
+    "freq_response_MixBus.json",
+    "waveshaper_MixBus.json",
+    "harmonics_MixBus.json",
+    "crosstalk_MixBus.json",
+    "stereo_MixBus.json",
+    "summing_behavior.json",
+    "null_tests.json",
+    "analysis_summary.json",
+    "run.log"
+  ],
+  "null_tests": {
+    "BusA": {
+      "linear_residual_dbfs": -68.45466218408949,
+      "linear_pass": true,
+      "full_mse": 0.9999938132825947,
+      "full_pass": true
+    },
+    "BusB": {
+      "linear_residual_dbfs": -67.74371698977686,
+      "linear_pass": true,
+      "full_mse": 0.9999923462206967,
+      "full_pass": true
+    },
+    "BusC": {
+      "linear_residual_dbfs": -72.56512759336819,
+      "linear_pass": true,
+      "full_mse": 0.9999984801838371,
+      "full_pass": true
+    },
+    "BusD": {
+      "linear_residual_dbfs": -65.90291082631053,
+      "linear_pass": true,
+      "full_mse": 0.9999886260047577,
+      "full_pass": true
+    },
+    "MixBus": {
+      "linear_residual_dbfs": -75.03309016354632,
+      "linear_pass": true,
+      "full_mse": 0.9999986656282902,
+      "full_pass": true
+    }
+  }
+}

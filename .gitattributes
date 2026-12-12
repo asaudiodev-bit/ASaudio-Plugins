@@ -1,0 +1,6 @@
+# Fuentes y datos binarios: que git no los toque (saltos de linea, etc.)
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.icns binary

@@ -1,0 +1,23 @@
+# Archivos generados por Projucer / compilacion (se regeneran desde el .jucer)
+Builds/
+JuceLibraryCode/
+
+# Resultados de compilacion
+*.vst3
+*.component
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+build/
+out/
+
+# IDE / sistema
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
